@@ -12,6 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -27,14 +28,22 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Extract AM Cofre project
+        run: |
+          unzip -q AM_Cofre_V01.zip -d .
+          test -f AM_Cofre_V01/settings.gradle.kts
+          test -f AM_Cofre_V01/app/build.gradle.kts
+
       - name: Build APK
+        working-directory: AM_Cofre_V01
         run: gradle :app:assembleDebug --no-daemon --stacktrace
 
       - name: Rename APK
+        working-directory: AM_Cofre_V01
         run: cp app/build/outputs/apk/debug/app-debug.apk AM_Cofre.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: AM_Cofre
-          path: AM_Cofre.apk
+          path: AM_Cofre_V01/AM_Cofre.apk
