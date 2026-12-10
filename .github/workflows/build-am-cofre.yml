@@ -1,5 +1,5 @@
 
-name: Build AM Cofre 01
+name: Build AM Cofre
 
 on:
   workflow_dispatch:
@@ -32,10 +32,10 @@ jobs:
         run: gradle :app:assembleDebug --no-daemon --stacktrace
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk AM_Cofre_01.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk AM_Cofre.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AM_Cofre_01
-          path: AM_Cofre_01.apk
+          name: AM_Cofre
+          path: AM_Cofre.apk
